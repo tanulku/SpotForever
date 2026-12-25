@@ -1,0 +1,19 @@
+## Interface: 16001
+## Title: |cffd93a3aSpot|r |cffe7c45bForever|r
+## Notes: Floating crystal for herbs, ore, chests and quest objects, Herb & Mineral tracking switcher, Mount Trinket Swap, and standalone World Map for WoW Forever. Type |cffffd100/spot|r for settings or |cffffd100/spot map|r for the map.
+## Author: tanulku
+## Version: @project-version@
+## SavedVariables: SpotForeverDB
+## SavedVariablesPerCharacter: SpotForeverCharDB
+## IconTexture: Interface\AddOns\SpotForever\Media\icon
+## AddonCompartmentFunc: SpotForever_OnCompartmentClick
+## AddonCompartmentFuncOnEnter: SpotForever_OnCompartmentEnter
+## AddonCompartmentFuncOnLeave: SpotForever_OnCompartmentLeave
+
+Core.lua
+MountSwap.lua
+World.lua
+WorldMap.lua
+TrackSwap.lua
+Options.lua
+Minimap.lua
