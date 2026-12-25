@@ -3,6 +3,7 @@
 ## Notes: Floating crystal for herbs, ore, chests and quest objects, Herb & Mineral tracking switcher, Mount Trinket Swap, and standalone World Map for WoW Forever. Type |cffffd100/spot|r for settings or |cffffd100/spot map|r for the map.
 ## Author: tanulku
 ## Version: @project-version@
+## X-Curse-Project-ID: 1902161
 ## SavedVariables: SpotForeverDB
 ## SavedVariablesPerCharacter: SpotForeverCharDB
 ## IconTexture: Interface\AddOns\SpotForever\Media\icon
