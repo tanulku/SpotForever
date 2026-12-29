@@ -22,9 +22,11 @@ local function ShowTooltip(owner, anchor)
   GameTooltip:AddLine("Spot Forever", 0.91, 0.77, 0.36)
   if ns.arsenalActive then
     GameTooltip:AddLine("Paused while Arsenal Forever is enabled", 0.85, 0.68, 0.35)
+  elseif ns.mapsActive then
+    GameTooltip:AddLine("Map paused while Maps Forever is enabled", 0.85, 0.68, 0.35)
   end
   GameTooltip:AddLine("Left-click: settings", 0.8, 0.8, 0.8)
-  GameTooltip:AddLine("Right-click: toggle World Map", 0.8, 0.8, 0.8)
+  GameTooltip:AddLine("Right-click: toggle Map", 0.8, 0.8, 0.8)
   GameTooltip:AddLine("Drag: move this button", 0.6, 0.6, 0.6)
   GameTooltip:Show()
 end
