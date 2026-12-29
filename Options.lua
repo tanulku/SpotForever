@@ -634,8 +634,9 @@ local function Build()
   frame = CreateFrame("Frame", "SpotForeverOptions", UIParent, "BackdropTemplate")
   frame:SetSize(720, 560)
   frame:SetPoint("CENTER", 0, 30)
-  -- One strata above the map window (MEDIUM) so the map stays behind this panel.
-  frame:SetFrameStrata("HIGH")
+  -- Same strata as the map window (MEDIUM) with SetToplevel(true) so whichever window
+  -- is opened or clicked last rises cleanly to the front.
+  frame:SetFrameStrata("MEDIUM")
   frame:SetToplevel(true)
   frame:SetClampedToScreen(true)
   frame:SetMovable(true)
@@ -1059,6 +1060,7 @@ function O:Show(tab)
   if not frame then Build() end
   if selectTab then selectTab(currentTab) end
   frame:Show()
+  if frame.Raise then frame:Raise() end
 end
 
 function O:Hide()

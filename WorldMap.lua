@@ -3645,6 +3645,11 @@ function WM:SetOpen(open)
     w:SetAlpha(TargetAlpha())
     w:Show()
     if w.Raise then w:Raise() end
+    if C_Timer and C_Timer.After then
+      C_Timer.After(0, function()
+        if w and w:IsShown() and w.Raise then w:Raise() end
+      end)
+    end
   elseif win then
     win:Hide()
   end
