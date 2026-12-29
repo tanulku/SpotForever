@@ -91,7 +91,7 @@ local function RegisterSettings()
   open:SetPoint("TOPLEFT", desc, "BOTTOMLEFT", 0, -16)
   open:SetText("Open Spot Forever settings")
   open:SetScript("OnClick", function()
-    if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
+    if SettingsPanel and SettingsPanel:IsShown() and not InCombatLockdown() then HideUIPanel(SettingsPanel) end
     if ns.Options then ns.Options:Show() end
   end)
 
@@ -100,7 +100,7 @@ local function RegisterSettings()
   mapBtn:SetPoint("LEFT", open, "RIGHT", 8, 0)
   mapBtn:SetText("Toggle Map")
   mapBtn:SetScript("OnClick", function()
-    if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
+    if SettingsPanel and SettingsPanel:IsShown() and not InCombatLockdown() then HideUIPanel(SettingsPanel) end
     if ns.WorldMap then ns.WorldMap:Toggle() end
   end)
 
@@ -129,14 +129,22 @@ frame:SetScript("OnEvent", function(_, event, arg)
   elseif event == "PLAYER_LOGIN" then
     ns.arsenalActive = IsAddonLoadedByName("ArsenalForever", _G.ArsenalForever)
     ns.mapsActive = IsAddonLoadedByName("MapsForever", _G.MapsForever)
+    ns.nicheActive = IsAddonLoadedByName("NicheForever", _G.NicheForever)
     ns.mapPaused = (ns.arsenalActive or ns.mapsActive) and true or false
+    ns.mountPaused = (ns.arsenalActive or ns.nicheActive) and true or false
     pcall(RegisterSettings)
     ns:ApplySettings()
     if ns.arsenalActive then
       Print("Arsenal Forever is already enabled and includes Spot Forever's features. Pausing Spot Forever's crystal, tracking switcher, mount trinket swap, and map features to avoid duplicates — you can safely disable standalone Spot Forever.")
+    elseif ns.mapsActive and ns.nicheActive then
+      Print("Maps Forever and Niche Forever are also enabled. Pausing Spot Forever's map, dungeon watcher, gathering node recorder, and mount trinket swap to avoid duplicates — your World Crystal and Tracking Switcher remain active.")
     elseif ns.mapsActive then
       Print("Maps Forever is also enabled. Pausing Spot Forever's map, dungeon watcher, and gathering node recorder to avoid duplicates — your World Crystal, Tracking Switcher, and Mount Swap remain active.")
+    elseif ns.nicheActive then
+      Print("Niche Forever is also enabled. Pausing Spot Forever's mount trinket swap to avoid fighting over trinket slots — your World Crystal, Tracking Switcher, and Maps remain active.")
     end
+    frame:UnregisterEvent("ADDON_LOADED")
+    frame:UnregisterEvent("PLAYER_LOGIN")
   end
 end)
 

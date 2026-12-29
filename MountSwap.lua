@@ -65,7 +65,7 @@ local function HostileTarget()
 end
 
 function M:Wanted()
-  if ns.arsenalActive or not (ns.db and ns.db.mountSwap) or not IsMounted() then return false end
+  if ns.arsenalActive or ns.mountPaused or not (ns.db and ns.db.mountSwap) or not IsMounted() then return false end
   if ns.db.mountSwapTarget and HostileTarget() then return false end
   return true
 end
@@ -85,7 +85,7 @@ end
 function M:Update()
   if not ns.db then return end
   if SyncEvents then SyncEvents() end
-  if ns.arsenalActive then return end
+  if ns.arsenalActive or ns.mountPaused then return end
   -- PLAYER_REGEN_ENABLED and PLAYER_UNGHOST / PLAYER_ALIVE call back once a swap can happen.
   if InCombatLockdown() or UnitIsDeadOrGhost("player") then return end
   local want = self:Wanted()
@@ -170,7 +170,7 @@ SyncEvents = function()
   local hasSaved = next(c.mountSaved) ~= nil
   local hasTrinkets = next(c.mountTrinkets) ~= nil
   local wantEvents, wantTarget = false, false
-  if not ns.arsenalActive then
+  if not (ns.arsenalActive or ns.mountPaused) then
     wantEvents = ((ns.db and ns.db.mountSwap and hasTrinkets) or hasSaved) and true or false
     wantTarget = (wantEvents and ns.db and ns.db.mountSwap and ns.db.mountSwapTarget and hasTrinkets) and true or false
   end

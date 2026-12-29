@@ -469,6 +469,13 @@ local function BuildNodeColumn(parent, title, nodeType, x)
     row:SetPoint("TOPLEFT", scroll, "TOPLEFT", 0, -((i - 1) * NODE_ROW_H))
     row.label = Text(row, 12, C.INK)
     row.label:SetPoint("LEFT", row, "RIGHT", 2, 0)
+    row.label:SetWidth(194)
+    row.label:SetWordWrap(false)
+    row:EnableMouseWheel(true)
+    row:SetScript("OnMouseWheel", function(_, delta)
+      local handler = scroll:GetScript("OnMouseWheel")
+      if handler then handler(scroll, delta) end
+    end)
     row:SetScript("OnClick", function(self)
       if not self.nodeName or not ns.db then return end
       if type(ns.db.gatherHiddenNodes) ~= "table" then ns.db.gatherHiddenNodes = {} end
@@ -481,13 +488,18 @@ local function BuildNodeColumn(parent, title, nodeType, x)
     end)
     col.rows[i] = row
   end
-  function col:Refresh()
-    self.items = {}
-    if ns.GatherData and ns.GatherData.NODES then
-      for _, n in ipairs(ns.GatherData.NODES) do
-        if n.type == self.nodeType then self.items[#self.items + 1] = n end
-      end
+  local function PopulateItems()
+    local nodes = ns.GatherData and ns.GatherData.NODES
+    if not nodes then return end
+    if col.itemsCount == #nodes and #col.items > 0 then return end
+    wipe(col.items)
+    for _, n in ipairs(nodes) do
+      if n.type == col.nodeType then col.items[#col.items + 1] = n end
     end
+    col.itemsCount = #nodes
+  end
+  function col:Refresh()
+    PopulateItems()
     FauxScrollFrame_Update(self.scroll, #self.items, NODE_ROWS, NODE_ROW_H)
     local offset = FauxScrollFrame_GetOffset(self.scroll)
     for i, row in ipairs(self.rows) do
@@ -531,7 +543,7 @@ local function BuildNodesPanel()
   header:SetHeight(58)
 
   local logo = header:CreateTexture(nil, "ARTWORK")
-  logo:SetTexture("Interface\\AddOns\\SpotForever\\Media\\minimap")
+  logo:SetTexture("Interface\\AddOns\\SpotForever\\Media\\minimap", "CLAMP", "CLAMP", "TRILINEAR")
   logo:SetSize(44, 44)
   logo:SetPoint("LEFT", 10, 0)
 
@@ -597,7 +609,7 @@ local function BuildMapPackPopup()
   box:SetPoint("TOPLEFT", info, "BOTTOMLEFT", 0, -12)
   box:SetAutoFocus(false)
   box:SetText(MAP_PACK_URL)
-  box:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+  box:SetScript("OnEscapePressed", function(self) self:ClearFocus(); f:Hide() end)
   box:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
 
   local hint = Text(page, 11, C.INK_MUTED)
@@ -654,7 +666,7 @@ local function Build()
   header:SetHeight(58)
 
   local logo = header:CreateTexture(nil, "ARTWORK")
-  logo:SetTexture("Interface\\AddOns\\SpotForever\\Media\\minimap")
+  logo:SetTexture("Interface\\AddOns\\SpotForever\\Media\\minimap", "CLAMP", "CLAMP", "TRILINEAR")
   logo:SetSize(44, 44)
   logo:SetPoint("LEFT", 10, 0)
 
@@ -1039,8 +1051,14 @@ local function Build()
       if ns.arsenalActive then
         self.subtitle:SetText("Paused while Arsenal Forever is enabled")
         self.subtitle:SetTextColor(C.GOLD[1], C.GOLD[2], C.GOLD[3])
+      elseif ns.mapsActive and ns.nicheActive then
+        self.subtitle:SetText("Maps & Mount Swap paused (Maps/Niche Forever active)")
+        self.subtitle:SetTextColor(C.GOLD[1], C.GOLD[2], C.GOLD[3])
       elseif ns.mapsActive then
         self.subtitle:SetText("Map features paused while Maps Forever is enabled")
+        self.subtitle:SetTextColor(C.GOLD[1], C.GOLD[2], C.GOLD[3])
+      elseif ns.nicheActive then
+        self.subtitle:SetText("Mount swap paused while Niche Forever is enabled")
         self.subtitle:SetTextColor(C.GOLD[1], C.GOLD[2], C.GOLD[3])
       else
         self.subtitle:SetText("Herbs, ore, chests, quest objects, maps, and mount swap.")
@@ -1056,6 +1074,7 @@ local function Build()
 end
 
 function O:Show(tab)
+  if not ns.db then return end
   if tab then currentTab = ResolveTab(tab) end
   if not frame then Build() end
   if selectTab then selectTab(currentTab) end
