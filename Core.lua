@@ -36,7 +36,6 @@ ns.DEFAULTS = {
   autoOpenDungeon = false,      -- opt-in auto-open floating map on entering a dungeon/raid (0% CPU when off)
   dungeonShowBosses = true,     -- show numbered boss, rare boss, and entrance markers on dungeon maps
   dungeonTrackBossKills = true, -- auto-check defeated bosses on BOSS_KILL / ENCOUNTER_END / saved lockouts
-  dungeonPinsUnlocked = false,  -- unlock dungeon boss/rare/entrance pins so they can be dragged
   gatherShowMining = true,      -- show saved Mining nodes on world & cave maps
   gatherShowHerbs = true,       -- show saved Herbalism nodes on world & cave maps
   gatherRecordNodes = true,     -- auto-record nodes when mining or gathering herbs (event-only)
@@ -122,7 +121,6 @@ frame:SetScript("OnEvent", function(_, event, arg)
       for k, v in pairs(ns.DEFAULTS) do
         if ns.db[k] == nil then ns.db[k] = v end
       end
-      if type(ns.db.pinOverrides) ~= "table" then ns.db.pinOverrides = {} end
       if type(ns.db.gatherHiddenNodes) ~= "table" then ns.db.gatherHiddenNodes = {} end
       SpotForeverCharDB = SpotForeverCharDB or {}
     end
