@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 - Performance & GatherData Optimizations (2026-12-29)
+
+### Optimized
+- **Gather Data & Maps (`GatherData.lua`, `WorldMap.lua`, `DungeonData.lua`):** Migrated SavedVariables node entries transparently in place to compact arrays `{rx, ry, typeCode, nameOrCatIdx, req?}` with a `500`-node/map cap, O(1) `nameIndexByMap` deduplication, and incremental band-index inserts; replaced cave smooth `OnUpdate` with a `0.1 s` `C_Timer` ticker; added a cave floor bounding-box fast path; stopped the position ticker in dungeon view; change-guarded fallback player/group pins; and precomputed `d.levelNum` for dungeon sorting.
+- **World Crystal & Track Swap (`World.lua`, `TrackSwap.lua`):** Cached quest-name and cleaned-word lookups (capped at `200`, invalidated on quest-log reads), throttled `TooLow` pruning to `30 s`, moved lit/hold checks to a `0.15 s` ticker (keeping `OnUpdate` strictly for smooth fades), and cancelled the `TrackSwap` ticker during combat and death.
+
 ## 1.1.2 - Map, MountSwap & CI Cleanup (2026-12-29)
 
 ### Changed & Cleaned Up
