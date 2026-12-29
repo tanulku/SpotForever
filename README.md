@@ -1,6 +1,6 @@
 # Spot Forever
 
-**Version:** `1.1.0`  
+**Version:** `1.1.1`  
 **Target Client:** World of Warcraft Forever (`Interface: 16001`)  
 **Author:** tanulku  
 **License:** MIT (see [LICENSE](LICENSE))  
@@ -14,8 +14,8 @@ The gathering and world helper bundle from **Arsenal Forever**, packaged as its 
 - **Mount Trinket Swap:** Automatically swaps selected trinkets on mount and restores your previous trinkets on dismount or when targeting an enemy while mounted. Defers swaps safely during combat, casting, channeling, or looting.
 - **World, Cave & Dungeon Maps + Gathering Nodes:** Clean borderless floating map window (`/spot map` or minimap Right-click; width `260–440 px`, opacity `10%–100%`) with open-world cave and mine maps, floor-by-floor dungeon and raid layouts (boss/rare/entrance markers, automatic kill tracking, optional **Maps Forever Pack** support), event-only Mining & Herbalism node recording with difficulty (`All`, `Can Gather`, `Skill-Ups`), skill-range, and per-node-type filters, plus Battleground objectives, flags, vehicles, corpse marker, coordinates, rotating player arrow, and class-colored group dots. Completely isolated from Blizzard's `M` map.
 
-## Using with Arsenal Forever / Maps Forever
-Spot Forever uses its own folder, SavedVariables (`SpotForeverDB` / `SpotForeverCharDB`), frames, and slash commands so it never conflicts with **Arsenal Forever** or **Maps Forever**. If **Arsenal Forever** is enabled, Spot Forever prints a one-time login reminder and automatically pauses its crystal, tracking switcher, mount trinket swap, and map features (leaving CVars untouched on logout). If **Maps Forever** is enabled without Arsenal Forever, Spot Forever pauses only its map, dungeon watcher, and gathering node recorder at 0% CPU while keeping the World Crystal, Tracking Switcher, and Mount Swap active, and `maps-forever-pack` registers safely into both addons via a chained hook.
+## Using with Arsenal Forever / Maps Forever / Niche Forever
+Spot Forever uses its own folder, SavedVariables (`SpotForeverDB` / `SpotForeverCharDB`), frames, and slash commands so it never conflicts with **Arsenal Forever**, **Maps Forever**, or **Niche Forever**. If **Arsenal Forever** is enabled, Spot Forever prints a one-time login reminder and automatically pauses its crystal, tracking switcher, mount trinket swap, and map features (leaving CVars untouched on logout). If **Maps Forever** is enabled without Arsenal Forever, Spot Forever pauses only its map, dungeon watcher, and gathering node recorder at 0% CPU while keeping the World Crystal, Tracking Switcher, and Mount Swap active, and `maps-forever-pack` registers safely into both addons via a chained hook. If **Niche Forever** is enabled without Arsenal Forever, Spot Forever pauses only its **Mount Trinket Swap**.
 
 ## Controls & Commands
 | Input | Action |
@@ -29,6 +29,7 @@ Spot Forever uses its own folder, SavedVariables (`SpotForeverDB` / `SpotForever
 | `/spot reset` | Reset floating map size, opacity, and position |
 | `/spot resetkills` | Clear saved dungeon boss kills |
 | Minimap **Left-click** | Open or close settings |
+| Minimap **Shift+Left-click** | Browse dungeon & raid floor maps |
 | Minimap **Right-click** | Toggle the standalone Map |
 | Minimap **Drag** | Move the button around the minimap |
 

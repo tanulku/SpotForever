@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.1 - Coexistence, Performance & UI Polish (2026-12-29)
+
+### Added
+- **Niche Forever Coexistence (`Core.lua`, `MountSwap.lua`, `Options.lua`, `Minimap.lua`):** Pauses **Mount Trinket Swap** when standalone `NicheForever` is enabled so trinket swaps never collide.
+- **Dungeon Picker Shortcut (`Minimap.lua`):** Added **Shift+Left-click** on the minimap button to open the dungeon & raid browser directly, matching Maps Forever.
+
+### Changed
+- **Paused Settings Opacity (`Options.lua`):** Removed whole-page `0.65` dimming when paused under **Arsenal Forever** or **Maps Forever** (the gold paused header subtitle stays intact).
+
+### Fixed & Optimized
+- **Guards & Performance (`WorldMap.lua`, `GatherData.lua`, `World.lua`, `TrackSwap.lua`, `Options.lua`, `Minimap.lua`):** Added `mapPaused` guards on manual `WorldMap` entry points, combat-lockdown guards on `HideUIPanel`, `Nodes` wheel/cache fixes, single-Esc MapPack popup, live `O:Show()` refresh, `TRILINEAR` icon filtering, and `DragOnUpdate`/`OnHide` minimap drag cleanup.
+
 ## 1.1.0 - Cave Maps, Dungeon Maps & Gathering Nodes (2026-12-28)
 
 Integrates all new map, cave, dungeon, and gathering node features from **Maps Forever v1.0.0** directly into **Spot Forever** with zero-conflict coexistence.
