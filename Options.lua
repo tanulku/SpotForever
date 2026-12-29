@@ -1065,8 +1065,6 @@ local function Build()
         self.subtitle:SetTextColor(C.LIGHT_TEXT[1], C.LIGHT_TEXT[2], C.LIGHT_TEXT[3])
       end
     end
-    spotPage:SetAlpha(ns.arsenalActive and 0.65 or 1)
-    mapsPage:SetAlpha((ns.arsenalActive or ns.mapsActive) and 0.65 or 1)
     selectTab(currentTab)
     for _, c in ipairs(self.controls) do c:Refresh() end
   end)
