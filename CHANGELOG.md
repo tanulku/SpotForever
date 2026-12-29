@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2 - Map, MountSwap & CI Cleanup (2026-12-29)
+
+### Changed & Cleaned Up
+- **Map & Gather Cleanup (`WorldMap.lua`, `DungeonRenderer.lua`, `GatherData.lua`, `DungeonData.lua`, `Core.lua`):** Reused scratch tables, cached difficulty labels, gated outdoor cave checks, deduplicated `UpdateCavePlayerPinOnly` and `F.SyncFollowPlayerMap`, added `TRILINEAR` filtering on dungeon art, and removed unreachable pin-drag scaffolding and empty dungeon stubs.
+- **Mount Swap (`MountSwap.lua`):** Extracted shared wait/retry helpers and short-circuited `BAG_UPDATE_DELAYED` when idle.
+- **CI Hygiene:** Upgraded workflow to `actions/checkout@v5`.
+
 ## 1.1.1 - Coexistence, Performance & UI Polish (2026-12-29)
 
 ### Added
