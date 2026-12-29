@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.4 - Fixes, Hot-Path Optimizations & CI (2026-12-29)
+
+### Fixed & Hardened
+- **Gather Data, Multi-Floor Caves & Secret Safety (`GatherData.lua`, `WorldMap.lua`, `MountSwap.lua`, `World.lua`):** Read live `EntryX`/`EntryY` coordinates in `PushRenderItem` so deduplicated nodes move immediately, fixed multi-floor cave auto-switching when exiting the active floor's bounds, added `issecret` guards in `MountSwap.lua` `HostileTarget()`, and guarded `UnitIsInInteractRange`/`UnitIsGameObject` with `SafeUnitBool` in `World.lua`.
+
+### Optimized & Tooling
+- **World & Maps (`World.lua`, `WorldMap.lua`, `CaveData.lua`, `DungeonData.lua`, `DungeonRenderer.lua`):** Short-circuited `UnitQuestObjective()` tooltips on known herb/ore/quest objects with negative caching, throttled `pinged` pruning (`30 s`), removed dead `since`, cached `RenderDungeonEntrances` per `mapID` (versioned by `DungeonData.packVersion`), unit-filtered `UNIT_SPELLCAST_SENT` to `"player"`, aligned the `SyncFollowPlayerMap` guard, and lazy-indexed `CaveData.lua`/`DungeonData.lua` with precomputed `boss.nameLow` and `ent.isPortal`.
+- Added `.luacheckrc`, `.github/workflows/ci.yml`, and updated `.pkgmeta` ignores.
+
 ## 1.1.3 - Performance & GatherData Optimizations (2026-12-29)
 
 ### Optimized
