@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 - Cave Maps, Dungeon Maps & Gathering Nodes (2026-12-28)
+
+Integrates all new map, cave, dungeon, and gathering node features from **Maps Forever v1.0.0** directly into **Spot Forever** with zero-conflict coexistence.
+
+### Added
+- **Open-World Cave & Mine Maps (`CaveData.lua`, `WorldMap.lua`):** Automatic switching to native Blizzard floor maps with a smooth live rotating player arrow when entering Classic caves, mines, and pre-instance approaches (Deadmines exterior, Fargodeep Mine, Wailing Caverns exterior, Blackrock Mountain, etc.).
+- **Floor-by-Floor Dungeon Maps (`DungeonData.lua`, `DungeonRenderer.lua`, `WorldMap.lua`):** Native multi-floor dungeon and raid layouts with numbered boss pins, rare spawn pins, clickable floor-jumping entrance/gate markers, automatic defeated-boss tracking (`BOSS_KILL`, `ENCOUNTER_END`, saved lockouts, Alt+Left-click toggle), opt-in auto-open on dungeon/raid entry (0% CPU when off), and full compatibility with the optional **Maps Forever Pack** addon (`9` additional custom-map dungeons) via a non-clobbering chained registration hook.
+- **Gathering Node Database & Filters (`GatherData.lua`, `WorldMap.lua`, `Options.lua`):** Event-only auto-recording of Mining and Herbalism nodes (including custom WoW Forever nodes) on World and Cave maps, manual node placement (`Alt+Left-click` or `/spot addnode`), difficulty color filtering (`All`, `Can Gather`, `Skill-Ups`), Min/Max skill inputs (`0–350`), and a dedicated **Nodes** panel to toggle individual node types.
+- **Two-Tab Settings UI (`Options.lua`) & New Slash Commands (`Core.lua`):** Organized settings into **`Spot | Maps`** tabs with matching Maps Forever row alignment, shared `MEDIUM` strata with `Raise()` so **Open Map** always opens cleanly in front of Settings, and added `/spot maps`, `/spot dungeons`, `/spot gather`, `/spot addnode`, `/spot cleargather`, `/spot reset`, and `/spot resetkills`.
+- **Maps Forever Coexistence (`Core.lua`, `WorldMap.lua`, `Options.lua`, `Minimap.lua`):** Detects **Maps Forever** at login alongside **Arsenal Forever** and pauses Spot Forever's map, dungeon watcher, and gathering node recorder at 0% CPU when either is active (keeping World Crystal, Tracking Switcher, and Mount Swap running when only Maps Forever is loaded).
+
 ## 1.0.0 - Initial standalone release (2026-12-24)
 
 Standalone extraction of the gathering and world helper bundle from Arsenal Forever v1.3.0 for WoW Forever (`Interface: 16001`).
