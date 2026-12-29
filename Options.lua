@@ -758,7 +758,7 @@ local function Build()
 
   h = Heading(mapsPage, "World & Cave Map", 20, -16, 664)
 
-  local mapToggleBtn = Button(mapsPage, "Open Map", 120, function()
+  local mapToggleBtn = Button(mapsPage, "Open Map", 144, function()
     if ns.WorldMap then ns.WorldMap:Toggle() end
   end)
   mapToggleBtn:SetPoint("TOPLEFT", h, "BOTTOMLEFT", 0, -12)
@@ -771,7 +771,7 @@ local function Build()
 
   local mapSize = CreateFrame("Frame", nil, mapsPage)
   mapSize:SetSize(142, 22)
-  mapSize:SetPoint("LEFT", mapToggleBtn, "RIGHT", 24, 0)
+  mapSize:SetPoint("TOPLEFT", h, "BOTTOMLEFT", 221, -12)
   mapSize:EnableMouse(true)
   local mapSizeLbl = Text(mapSize, 12, C.INK)
   mapSizeLbl:SetPoint("LEFT")
@@ -798,7 +798,7 @@ local function Build()
 
   local mapAlpha = CreateFrame("Frame", nil, mapsPage)
   mapAlpha:SetSize(148, 22)
-  mapAlpha:SetPoint("LEFT", mapSize, "RIGHT", 24, 0)
+  mapAlpha:SetPoint("TOPLEFT", h, "BOTTOMLEFT", 442, -12)
   mapAlpha:EnableMouse(true)
   local mapAlphaLbl = Text(mapAlpha, 12, C.INK)
   mapAlphaLbl:SetPoint("LEFT")
@@ -822,12 +822,6 @@ local function Build()
   mapAlphaPlus:SetScript("OnClick", function() BumpMapAlpha(5) end)
   AttachTooltip(mapAlpha, "Floating map opacity (10%-100%, in 5% steps). Also adjustable with - / + in the hover header.")
   Track(mapAlpha)
-
-  local mapReset = Button(mapsPage, "Reset", 66, function()
-    if ns.WorldMap then ns.WorldMap:Reset() end
-  end)
-  mapReset:SetPoint("LEFT", mapAlpha, "RIGHT", 24, 0)
-  AttachTooltip(mapReset, "Reset floating map size (440 px), opacity (100%), and position.")
 
   local autoCaves = Track(Check(mapsPage, "Auto-switch to open-world cave & mine maps", "autoSwitchCaves",
     "When you walk inside a Classic cave, mine, or pre-instance approach (Deadmines exterior, Fargodeep Mine, Wailing Caverns exterior, Blackrock Mountain, etc.), show its native floor map with a live rotating player arrow."))
