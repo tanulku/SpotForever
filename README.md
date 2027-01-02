@@ -1,6 +1,6 @@
 # Spot Forever
 
-**Version:** `1.1.4`  
+**Version:** `1.1.5`  
 **Target Client:** World of Warcraft Forever (`Interface: 16001`)  
 **Author:** tanulku  
 **License:** MIT (see [LICENSE](LICENSE))  

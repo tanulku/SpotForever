@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.5 - Gathering Node Icon Size & CI (2027-01-02)
+
+### Added
+- **Gathering Node Icon Size (`Core.lua`, `WorldMap.lua`, `Options.lua`):** Added an `Icon size` stepper (`6–20 px`, default `12 px`) in Settings → Maps → Gathering Nodes that live-scales gathering pins, difficulty rings, and shadows across world and cave maps.
+
+### Fixed & Tooling
+- **CI (`.luacheckrc` + cleanup):** Fixed Luacheck CI warnings, including `W111` for `_` in `GatherData.lua`.
+
 ## 1.1.4 - Fixes, Hot-Path Optimizations & CI (2026-12-29)
 
 ### Fixed & Hardened
