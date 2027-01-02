@@ -17,6 +17,7 @@ local F = { colX = {}, rowY = {}, oColX = {}, oRowY = {} }
 local CFG = {
   MIN_W = 260, MAX_W = 440, W_STEP = 40, DEFAULT_W = 440,
   MIN_ALPHA = 0.10, MAX_ALPHA = 1.00, ALPHA_STEP = 0.05,
+  MIN_PIN = 6, MAX_PIN = 20, PIN_STEP = 1, DEFAULT_PIN = 12,
   HEADER_H = 24, HEADER_FADE_IN = 0.16, HEADER_FADE_OUT = 0.25,
   DEFAULT_ASPECT = 668 / 1002,
   UPDATE_EVERY = 0.25, BG_LIVE_REFRESH_EVERY = 0.5, BG_POI_REFRESH_EVERY = 1.5,
@@ -152,6 +153,12 @@ local function TargetAlpha()
   local a = (ns.db and tonumber(ns.db.worldMapAlpha)) or 1.0
   if a < CFG.MIN_ALPHA then a = CFG.MIN_ALPHA elseif a > CFG.MAX_ALPHA then a = CFG.MAX_ALPHA end
   return a
+end
+
+local function TargetGatherPinSize()
+  local s = (ns.db and tonumber(ns.db.gatherPinSize)) or CFG.DEFAULT_PIN
+  if s < CFG.MIN_PIN then s = CFG.MIN_PIN elseif s > CFG.MAX_PIN then s = CFG.MAX_PIN end
+  return math.floor(s + 0.5)
 end
 
 local function NotifyUI()
@@ -1658,7 +1665,11 @@ local function RenderGatherNodes(mapKey, cw, ch)
   end
   if not (items and #items > 0) then return 0 end
 
-  local pinSize = math.max(12, math.min(17, math.floor(cw * 0.025 + 2)))
+  local pinSize = TargetGatherPinSize()
+  local shadowSize = pinSize + ((pinSize >= 12) and 3 or 2)
+  local ringSize = pinSize + 1
+  local iconInset = (pinSize >= 12) and 4 or ((pinSize >= 8) and 3 or 2)
+  local iconSize = math.max(4, pinSize - iconInset)
   local used = 0
 
   for _, item in ipairs(items) do
@@ -1734,11 +1745,14 @@ local function RenderGatherNodes(mapKey, cw, ch)
         POOL.gather[used] = p
       end
 
-      p:SetSize(pinSize, pinSize)
-      p.shadow:SetSize(pinSize + 3, pinSize + 3)
-      p.ring:SetSize(pinSize + 1, pinSize + 1)
+      if p._pinSize ~= pinSize then
+        p._pinSize = pinSize
+        p:SetSize(pinSize, pinSize)
+        p.shadow:SetSize(shadowSize, shadowSize)
+        p.ring:SetSize(ringSize, ringSize)
+        p.icon:SetSize(iconSize, iconSize)
+      end
       p.ring:SetVertexColor(r, g, b, 0.98)
-      p.icon:SetSize(math.max(8, pinSize - 4), math.max(8, pinSize - 4))
       p.icon:SetTexture(meta.icon)
 
       p.gatherMapKey = mapKey
@@ -3803,6 +3817,13 @@ function WM:SetAlphaPct(pct)
   NotifyUI()
 end
 
+function WM:SetGatherPinSize(size)
+  local s = math.max(CFG.MIN_PIN, math.min(CFG.MAX_PIN, math.floor((tonumber(size) or CFG.DEFAULT_PIN) / CFG.PIN_STEP + 0.5) * CFG.PIN_STEP))
+  if ns.db then ns.db.gatherPinSize = s end
+  RefreshCurrentGatherLayer()
+  NotifyUI()
+end
+
 function WM:Reset()
   ns.db.worldMapWidth = CFG.DEFAULT_W
   ns.db.worldMapAlpha = 1.0
@@ -4057,8 +4078,8 @@ function WM:AddGatherNodeAtPlayer(nodeType, nodeName, reqSkill)
 end
 
 function WM:Debug()
-  ns.Print(string.format("SpotForever Map: mode=%s open=%s width=%d alpha=%.2f viewing=%s cave=%s dungeon=%s floor=%d follow=%s best=%s unitPos=%s pois=%d err=%s",
-    tostring(viewMode), tostring(self:IsOpen()), TargetWidth(), TargetAlpha(), tostring(viewingMapID),
+  ns.Print(string.format("SpotForever Map: mode=%s open=%s width=%d alpha=%.2f pin=%d viewing=%s cave=%s dungeon=%s floor=%d follow=%s best=%s unitPos=%s pois=%d err=%s",
+    tostring(viewMode), tostring(self:IsOpen()), TargetWidth(), TargetAlpha(), TargetGatherPinSize(), tostring(viewingMapID),
     tostring(activeCave and activeCave.id or "none"),
     tostring(activeDungeon and activeDungeon.id or "none"), activeFloor,
     tostring(followPlayer), tostring(PlayerBestMap()), tostring(unitPosActive), lastPoiCount, tostring(unitPosErr or "none")))
