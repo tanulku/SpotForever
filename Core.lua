@@ -42,6 +42,7 @@ ns.DEFAULTS = {
   gatherSkillFilter = "all",    -- "all" | "gatherable" | "skillup"
   gatherMinSkill = 0,           -- minimum node skill level shown (0-350)
   gatherMaxSkill = 350,         -- maximum node skill level shown (0-350)
+  gatherPinSize = 12,           -- gathering node icon size on world & cave maps in px (6-20)
   trackSwap = false,            -- alternate Find Herbs & Find Minerals automatically (TrackSwap.lua)
   trackSwapInterval = 3,        -- s; delay between tracking swaps (2-10)
   mountSwap = true,             -- wear mount trinkets while mounted (MountSwap.lua)

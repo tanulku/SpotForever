@@ -630,6 +630,44 @@ function O:ToggleMapPackPopup()
   if packFrame:IsShown() then packFrame:Hide() else packFrame:Show() end
 end
 
+local function GatherPinSizeStepper(parent)
+  local f = CreateFrame("Frame", nil, parent)
+  f:SetSize(164, 22)
+  f:EnableMouse(true)
+  local lbl = Text(f, 12, C.INK)
+  lbl:SetPoint("LEFT")
+  lbl:SetText("Icon size")
+  local plus = Button(f, "+", 24)
+  plus:SetPoint("RIGHT")
+  local val = Text(f, 12, C.INK, false, "CENTER")
+  val:SetWidth(38)
+  val:SetPoint("RIGHT", plus, "LEFT", -4, 0)
+  local minus = Button(f, "-", 24)
+  minus:SetPoint("RIGHT", val, "LEFT", -4, 0)
+  local tip = "Gathering node icon size on the floating map (6-20 px, in 1 px steps)."
+  function f:Refresh()
+    local s = math.max(6, math.min(20, math.floor(((ns.db and tonumber(ns.db.gatherPinSize)) or 12) + 0.5)))
+    val:SetText(s .. "px")
+    minus:SetEnabled(s > 6)
+    plus:SetEnabled(s < 20)
+  end
+  local function Bump(d)
+    local cur = (ns.db and tonumber(ns.db.gatherPinSize)) or 12
+    if ns.WorldMap and ns.WorldMap.SetGatherPinSize then
+      ns.WorldMap:SetGatherPinSize(cur + d)
+    else
+      if ns.db then ns.db.gatherPinSize = math.max(6, math.min(20, math.floor(cur + d + 0.5))) end
+    end
+    f:Refresh()
+  end
+  minus:SetScript("OnClick", function() Bump(-1) end)
+  plus:SetScript("OnClick", function() Bump(1) end)
+  AttachTooltip(f, tip)
+  AttachTooltip(minus, tip)
+  AttachTooltip(plus, tip)
+  return f
+end
+
 ---------------------------------------------------------------------------
 -- The main window (two tabs: Spot | Maps)
 ---------------------------------------------------------------------------
@@ -968,9 +1006,12 @@ local function Build()
   function nodesBtn:Refresh() end
   Track(nodesBtn)
 
+  local gatherSize = Track(GatherPinSizeStepper(mapsPage))
+  gatherSize:SetPoint("TOPLEFT", nodesBtn, "BOTTOMLEFT", 2, -10)
+
   local gatherStats = Text(mapsPage, 11, C.INK_MUTED)
-  gatherStats:SetPoint("TOPLEFT", nodesBtn, "BOTTOMLEFT", 2, -14)
-  gatherStats:SetWidth(664)
+  gatherStats:SetPoint("LEFT", gatherSize, "RIGHT", 16, 0)
+  gatherStats:SetWidth(480)
   gatherStats:SetWordWrap(false)
   function gatherStats:Refresh()
     if ns.GatherData then
@@ -1041,6 +1082,7 @@ local function Build()
         mapToggleBtn:Refresh()
         mapSize:Refresh()
         mapAlpha:Refresh()
+        gatherSize:Refresh()
         gatherStats:Refresh()
       end
     end
